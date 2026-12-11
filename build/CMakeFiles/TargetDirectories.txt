@@ -1,0 +1,3 @@
+/home/mahan/invisible_cloth/build/CMakeFiles/invisible_cloth.dir
+/home/mahan/invisible_cloth/build/CMakeFiles/edit_cache.dir
+/home/mahan/invisible_cloth/build/CMakeFiles/rebuild_cache.dir

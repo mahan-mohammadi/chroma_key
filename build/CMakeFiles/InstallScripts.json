@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/mahan/invisible_cloth/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
