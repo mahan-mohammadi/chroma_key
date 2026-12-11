@@ -19,12 +19,11 @@ All key detection, mask refinement and compositing are implemented directly in C
 
 ### Animated preview
 
-![Invisibility cloak demonstration](./docs/demo.gif)
+![Invisibility cloak demonstration](invisible-cloth/docs/demo.gif)
 
 ### Before and after
 
-![Chroma-key compositing comparison](./docs/demo.png)
-
+![Chroma-key compositing comparison](invisible-cloth/docs/demo.png)
 
 ## Contents
 
