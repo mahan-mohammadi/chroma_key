@@ -14,6 +14,18 @@ Invisible Cloth is a lightweight chroma-key compositor for Linux that creates an
 
 All key detection, mask refinement and compositing are implemented directly in C++20. FFmpeg and ffplay handle video input and preview through raw RGB pipes. No OpenCV, machine-learning model or GPU-based compositing is required.
 
+
+## Demonstration
+
+### Animated preview
+
+![Invisibility cloak demonstration](./docs/demo.gif)
+
+### Before and after
+
+![Chroma-key compositing comparison](./docs/demo.png)
+
+
 ## Contents
 
 - [Features](#features)
