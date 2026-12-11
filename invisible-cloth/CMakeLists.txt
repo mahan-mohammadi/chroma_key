@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.20)
+project(invisible_cloth LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(INVISIBLE_CLOTH_OPENMP "Enable OpenMP parallelism" ON)
+if(INVISIBLE_CLOTH_OPENMP)
+    find_package(OpenMP)
+endif()
+add_executable(invisible_cloth src/main.cpp)
+if(INVISIBLE_CLOTH_OPENMP AND OpenMP_CXX_FOUND)
+    target_link_libraries(invisible_cloth PRIVATE OpenMP::OpenMP_CXX)
+endif()
+target_compile_options(invisible_cloth PRIVATE -Wall -Wextra -Wpedantic)
+if(NOT INVISIBLE_CLOTH_OPENMP OR NOT OpenMP_CXX_FOUND)
+    target_compile_options(invisible_cloth PRIVATE -Wno-unknown-pragmas)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME compositor_regression
+                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_compositor.py $<TARGET_FILE:invisible_cloth>)
+    endif()
+endif()
